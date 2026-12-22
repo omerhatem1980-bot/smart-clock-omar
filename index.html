@@ -10,12 +10,11 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8ecf1;--pn:#fff;--tx:#141a24;--mu:#5d6778;--bd:#d3d9e2;--ac:#b8780a;--on:#fff;--sg:#dde3ec;--cd:#222831;--dig:#f4efe3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d121a;--pn:#161d28;--tx:#eef1f6;--mu:#93a0b4;--bd:#273245;--ac:#f0b429;--on:#1a1305;--sg:#111823}}
-:root[data-theme="dark"]{--bg:#0d121a;--pn:#161d28;--tx:#eef1f6;--mu:#93a0b4;--bd:#273245;--ac:#f0b429;--on:#1a1305;--sg:#111823}
+:root{--bg:#0e1218;--bgg:radial-gradient(1100px 560px at 50% -12%,#19212d 0%,#0e1218 68%);--pn:#151b24;--tx:#e7eaf0;--mu:#8d97a8;--bd:#232c39;--ac:#d6a85c;--on:#1c1508;--sg:#111821;--cd:#1b222d;--dig:#efe8d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#e8ecf1;--bgg:#e8ecf1;--pn:#fff;--tx:#141a24;--mu:#5d6778;--bd:#d3d9e2;--ac:#b8780a;--on:#fff;--sg:#dde3ec}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Cairo,Tahoma,system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:var(--bgg);background-attachment:fixed;color:var(--tx);font:400 16px/1.6 Cairo,Tahoma,system-ui,sans-serif;min-height:100vh}
 .app{max-width:820px;margin:0 auto;padding:12px 14px 40px}
 header{display:flex;justify-content:space-between;align-items:center;padding:6px 2px}
 h1{font-size:22px;margin:0;font-weight:700}
@@ -48,7 +47,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn{border:1px solid var(--bd);background:var(--pn);color:var(--tx);padding:9px 20px;border-radius:10px;font:600 15px Cairo,Tahoma,sans-serif;cursor:pointer}
 .btn.pri{background:var(--ac);color:var(--on);border-color:var(--ac);min-width:120px}
 .ib{border:1px solid var(--bd);background:var(--pn);color:var(--tx);width:38px;height:38px;border-radius:10px;font-size:18px;cursor:pointer}
-.panel{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel{background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px #00000026}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;text-align:center}
 .stats b{display:block;font:600 28px "Barlow Condensed",sans-serif}
 .stats span{color:var(--mu);font-size:13px}
@@ -66,6 +65,7 @@ input,select{font:400 15px Cairo,Tahoma,sans-serif;background:var(--bg);color:va
 .empty{color:var(--mu);padding:8px 0}
 .sx{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 input[type=range]{width:130px;padding:0}
+.stats .nx{background:color-mix(in srgb,var(--ac) 14%,transparent);border-radius:12px}.stats .nx b{color:var(--ac)}.stats div{padding:6px 2px}#wx{font-size:20px;font-weight:600}#np{font-weight:600}
 body.flat .card{background:none!important;box-shadow:none}body.flat .card::after{display:none}
 #ex{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:10px;z-index:7;opacity:.55}
 body.imm #ex{display:block}
@@ -77,13 +77,13 @@ body.imm .stage{min-height:100vh;display:flex;flex-direction:column;justify-cont
 </head>
 <body>
 <div class="app">
-<header><h1>فليتك</h1><div class="sx"><button class="ib" id="wg" title="ويدجت سطح المكتب" aria-label="ويدجت سطح المكتب">▣</button><button class="ib" id="im" title="وضع العرض (F)" aria-label="وضع العرض">◐</button><button class="ib" id="fs" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button></div><button class="ib" id="ex" aria-label="خروج من وضع العرض">✕</button></header>
+<header><h1>فليتك</h1><div class="sx"><button class="ib" id="lg" title="English / عربي" aria-label="Language" style="font:600 13px Cairo,sans-serif">EN</button><button class="ib" id="wg" title="ويدجت سطح المكتب" aria-label="ويدجت سطح المكتب">▣</button><button class="ib" id="im" title="وضع العرض (F)" aria-label="وضع العرض">◐</button><button class="ib" id="fs" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button></div><button class="ib" id="ex" aria-label="خروج من وضع العرض">✕</button></header>
 <nav id="tabs">
 <button data-t="clock" class="on">الساعة</button><button data-t="pomo">بومودورو</button><button data-t="mom">لحظات</button><button data-t="sch">المواعيد</button><button data-t="tools">ساعة إيقاف</button><button data-t="set">الإعدادات</button>
 </nav>
 
-<section id="clock" class="tab on"><div class="stage"><div class="flip c6" id="fc"></div><div class="lbl" id="dt"></div></div>
-<div class="panel"><h2>وقت مخصص ومناطق زمنية</h2><div class="form"><select id="tz"></select><input type="time" id="ctm"><button class="btn" id="cset">اضبط وقت مخصص</button></div><div class="stats" id="wc" style="margin-top:12px"></div></div></section>
+<section id="clock" class="tab on"><div class="stage"><div class="flip c6" id="fc"></div><div class="lbl" id="dt"></div><div class="lbl" id="wx"></div><div class="lbl" id="np"></div></div>
+<div class="panel"><h2>مواقيت الصلاة</h2><div class="stats" id="pt"></div><div class="lbl" id="ploc" style="margin-top:10px"></div><div class="form" style="margin-top:10px"><input type="text" id="city" placeholder="ابحث عن مدينة"><button class="btn" id="cgo">بحث</button><button class="btn" id="cgeo">موقعي الحالي</button></div></div></section>
 
 <section id="pomo" class="tab">
 <div class="stage">
@@ -122,13 +122,22 @@ body.imm .stage{min-height:100vh;display:flex;flex-direction:column;justify-cont
 <label for="schime">رنّة كل ساعة</label><input type="checkbox" id="schime">
 <label for="stick">صوت التكتكة أثناء التركيز</label><input type="checkbox" id="stick">
 <label for="salarm">صوت تنبيه عند الانتهاء</label><input type="checkbox" id="salarm">
-<label for="snoise">صوت الخلفية أثناء التركيز</label><select id="snoise"><option value="off">بدون</option><option value="white">ضوضاء بيضاء</option><option value="brown">ضوضاء عميقة</option><option value="rain">مطر</option><option value="ocean">أمواج</option></select>
+<label for="snoise">صوت الخلفية أثناء التركيز</label><select id="snoise"><option value="off">بدون</option><option value="white">ضوضاء بيضاء</option><option value="brown">ضوضاء عميقة</option><option value="rain">مطر</option><option value="ocean">أمواج</option><option value="custom">صوتك الخاص</option></select>
 <label for="sfocus">مدة التركيز (دقيقة)</label><input type="number" id="sfocus" min="1" max="180" style="width:80px">
 <label for="sshort">الراحة القصيرة (دقيقة)</label><input type="number" id="sshort" min="1" max="60" style="width:80px">
 <label for="slong">الراحة الطويلة (دقيقة)</label><input type="number" id="slong" min="1" max="90" style="width:80px">
 <label for="sdig">لون الأرقام</label><div class="sw"><input type="color" id="sdig"><button style="background:#f4efe3" data-c="#f4efe3" aria-label="عاجي"></button><button style="background:#f0b429" data-c="#f0b429" aria-label="عنبري"></button><button style="background:#6fd3b0" data-c="#6fd3b0" aria-label="أخضر"></button><button style="background:#7ab8ff" data-c="#7ab8ff" aria-label="أزرق"></button></div>
 <label>الخلفية</label><div class="sw" id="sbg"><button style="background:#8a93a3" data-b="0" aria-label="افتراضي"></button><button style="background:#1d5c8c" data-b="1" aria-label="أزرق"></button><button style="background:#6a2f86" data-b="2" aria-label="بنفسجي"></button><button style="background:#2f8566" data-b="3" aria-label="أخضر"></button><button style="background:#c2562a" data-b="4" aria-label="برتقالي"></button><button style="background:#000" data-b="5" aria-label="أسود"></button></div>
-<label for="sth">المظهر</label><select id="sth"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select>
+<label for="sth">المظهر</label><select id="sth"><option value="dark">داكن</option><option value="light">فاتح</option></select>
+<label for="slang">اللغة</label><select id="slang"><option value="ar">العربية</option><option value="en">English</option></select>
+<label for="sdate">إظهار التاريخ</label><input type="checkbox" id="sdate">
+<label for="stemp">إظهار درجة الحرارة</label><input type="checkbox" id="stemp">
+<label for="snp">إظهار الصلاة القادمة</label><input type="checkbox" id="snp">
+<label for="spadh">تنبيه عند وقت الصلاة</label><input type="checkbox" id="spadh">
+<label for="spm">طريقة حساب الصلاة</label><select id="spm"><option value="5">الهيئة المصرية للمساحة</option><option value="4">أم القرى (مكة)</option><option value="3">رابطة العالم الإسلامي</option><option value="2">أمريكا الشمالية (ISNA)</option><option value="1">جامعة العلوم الإسلامية بكراتشي</option></select>
+<label for="sbgsnd">صوت خلفية من جهازك (أي مدة)</label><div class="sx"><input type="file" id="sbgsnd" accept="audio/*" style="max-width:170px"><button class="btn" id="sbgsx" style="padding:4px 10px">حذف</button></div>
+<label for="salsnd">صوت تنبيه من جهازك</label><div class="sx"><input type="file" id="salsnd" accept="audio/*" style="max-width:170px"><button class="btn" id="salsx" style="padding:4px 10px">حذف</button></div>
+<div id="snm" class="lbl" style="grid-column:1/-1;margin:0"></div>
 <label for="sstyle">شكل الأرقام</label><select id="sstyle"><option value="flip">كروت فليب</option><option value="flat">أرقام بدون كروت</option></select>
 <label for="sop">شفافية الكروت</label><input type="range" id="sop" min="20" max="100">
 <label for="sbgimg">صورة خلفية من جهازك</label><div class="sx"><input type="file" id="sbgimg" accept="image/*" style="max-width:170px"><button class="btn" id="sbgx" style="padding:4px 10px">حذف</button></div>
@@ -146,9 +155,10 @@ body.imm .stage{min-height:100vh;display:flex;flex-direction:column;justify-cont
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const p=x=>String(x).padStart(2,"0");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let S={style:"flip",op:100,img:"",vol:60,auto:false,wl:true,tz:"",off:0,cd:"#222831",dc:"",sb:"",pair:false,th:-1,h24:false,sec:true,chime:false,tick:false,alarm:true,noise:"off",focus:25,short:5,long:15,dig:"#f4efe3",bg:"0",theme:"auto"};
+let S={lang:"ar",sdate:true,stemp:true,snp:true,padh:true,pm:5,loc:{lat:30.0444,lon:31.2357,name:"القاهرة"},style:"flip",op:100,img:"",vol:60,auto:false,wl:true,tz:"",off:0,cd:"#1b222d",dc:"",sb:"",pair:false,th:-1,h24:false,sec:true,chime:false,tick:false,alarm:true,noise:"off",focus:25,short:5,long:15,dig:"#efe8d8",bg:"0",theme:"dark"};
 let D={tasks:[],moments:[],stats:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("fk_s")||"{}"));Object.assign(D,JSON.parse(localStorage.getItem("fk_d")||"{}"))}catch(e){}
+S.tz="";
 const save=()=>{try{localStorage.setItem("fk_s",JSON.stringify(S));localStorage.setItem("fk_d",JSON.stringify(D))}catch(e){}};
 const today=(d=new Date())=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
 
@@ -165,10 +175,13 @@ function setCards(c,str,cls){
 let AC,NS;
 const ac=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC};
 function beep(f,d,t,v){try{const a=ac(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
-const ring=()=>[0,.3,.6].forEach(t=>beep(988,.25,t,.3));
+let CS={bg:null,al:null},CA=null,AA=null;
+function stopAl(){if(AA){AA.pause();AA=null}}
+const ring0=()=>[0,.3,.6].forEach(t=>beep(988,.25,t,.3));
+const ring=()=>{if(CS.al){stopAl();AA=new Audio(CS.al.url);AA.play().catch(ring0)}else ring0()};
 let NV=[];
 function noise(type){
-  try{NV.forEach(x=>{try{x.stop()}catch(e){}});NV=[];if(type==="off")return;
+  try{NV.forEach(x=>{try{x.stop()}catch(e){}});NV=[];if(CA){CA.pause();CA=null}if(type==="off")return;if(type==="custom"){if(CS.bg){CA=new Audio(CS.bg.url);CA.loop=true;CA.volume=S.vol/100;CA.play().catch(()=>{})}return}
   const a=ac(),n=a.sampleRate*3,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let l=0;
   for(let i=0;i<n;i++){const w=Math.random()*2-1;if(type==="white"||type==="rain")d[i]=w*.35;else{l=(l+.02*w)/1.02;d[i]=l*3.5}}
   const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=(S.vol/100)*.7;let node=src;
@@ -176,8 +189,8 @@ function noise(type){
   if(type==="ocean"){const o=a.createOscillator(),lg=a.createGain();o.frequency.value=.12;lg.gain.value=g.gain.value*.7;o.connect(lg);lg.connect(g.gain);o.start();NV.push(o)}
   node.connect(g);g.connect(a.destination);src.start();NV.push(src)}catch(e){}
 }
-function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",6000)}
-function notify(t){if(S.alarm)ring();toast(t);try{if(Notification.permission==="granted"){if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{icon:"icon-192.png"}));else new Notification(t)}}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=ll(t);e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",6000)}
+function notify(t){t=ll(t);if(S.alarm)ring();toast(t);try{if(Notification.permission==="granted"){if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{icon:"icon-192.png"}));else new Notification(t)}}catch(e){}}
 
 /* بومودورو */
 const P={mode:"focus",left:S.focus*60,run:false,end:0,count:0};
@@ -200,11 +213,11 @@ function pDone(skip){
 }
 function renderP(){
   setCards($("#pc"),p(Math.floor(P.left/60))+":"+p(P.left%60),P.left>=6000?"c6":"c4");
-  $("#pgo").textContent=P.run?"إيقاف مؤقت":"ابدأ";wl(want());
+  $("#pgo").textContent=ll(P.run?"إيقاف مؤقت":"ابدأ");wl(want());
   $$("#pm button").forEach(b=>b.classList.toggle("on",b.dataset.m===P.mode));
   const t=D.stats[today()]||{m:0,n:0};
-  $("#pinfo").textContent=mname[P.mode]+" • جلسات اليوم: "+t.n;
-  document.title=P.run?p(Math.floor(P.left/60))+":"+p(P.left%60)+" – فليتك":"فليتك – ساعة فليب وبومودورو ومواعيد";
+  $("#pinfo").textContent=ll(mname[P.mode])+" • "+ll("جلسات اليوم")+": "+t.n;
+  document.title=P.run?p(Math.floor(P.left/60))+":"+p(P.left%60)+" – "+ll("فليتك"):ll("فليتك – ساعة فليب وبومودورو ومواعيد");
   let wk=0,all=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);wk+=(D.stats[today(d)]||{m:0}).m}
   for(const k in D.stats)all+=D.stats[k].n;let sk=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);if((D.stats[today(d)]||{n:0}).n>0)sk++;else if(i>0)break}
   $("#stats").innerHTML="<div><b>"+t.m+"</b><span>دقيقة اليوم</span></div><div><b>"+wk+"</b><span>دقيقة آخر 7 أيام</span></div><div><b>"+all+"</b><span>إجمالي الجلسات</span></div><div><b>"+sk+"</b><span>أيام متتالية</span></div>";
@@ -217,7 +230,7 @@ $("#pm").onclick=e=>{const m=e.target.dataset.m;if(m)pSet(m)};
 /* لحظات */
 let sel=0;
 function diff(ms){const t=Math.floor(Math.abs(ms)/1000);return{d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60}}
-const dstr=o=>(o.d?o.d+" يوم ":"")+p(o.h)+":"+p(o.m)+":"+p(o.s);
+const dstr=o=>(o.d?o.d+" "+ll("يوم")+" ":"")+p(o.h)+":"+p(o.m)+":"+p(o.s);
 function renderM(){
   const L=$("#ml");
   L.innerHTML=D.moments.length?D.moments.map((m,i)=>'<div class="it mi'+(i===sel?" sel":"")+'" data-i="'+i+'"><div class="m"><b>'+esc(m.n)+'</b><small class="tl"></small></div><button class="x" data-x="'+i+'" aria-label="حذف">✕</button></div>').join(""):'<div class="empty">لسه مفيش لحظات.</div>';
@@ -225,12 +238,12 @@ function renderM(){
 }
 function tickM(){
   const now=Date.now();
-  D.moments.forEach(m=>{if(!m.f&&m.t<=now){m.f=true;if(now-m.t<120000){save();notify("حان موعد: "+m.n);confetti()}}});$$("#ml .mi").forEach(e=>{const m=D.moments[e.dataset.i];e.querySelector(".tl").textContent=(m.t>now?"باقي ":"عدّى من ")+dstr(diff(m.t-now))});
+  D.moments.forEach(m=>{if(!m.f&&m.t<=now){m.f=true;if(now-m.t<120000){save();notify("حان موعد: "+m.n);confetti()}}});$$("#ml .mi").forEach(e=>{const m=D.moments[e.dataset.i];e.querySelector(".tl").textContent=ll(m.t>now?"باقي ":"عدّى من ")+dstr(diff(m.t-now))});
   const m=D.moments[Math.min(sel,D.moments.length-1)];
-  if(!m){setCards($("#mc"),"00:00:00:00","c8");$("#mn").textContent="أضف أول لحظة من تحت";return}
+  if(!m){setCards($("#mc"),"00:00:00:00","c8");$("#mn").textContent=ll("أضف أول لحظة من تحت");return}
   const o=diff(m.t-now),s=p(o.d)+":"+p(o.h)+":"+p(o.m)+":"+p(o.s);
   setCards($("#mc"),s,s.length>11?"c10":"c8");
-  $("#mn").textContent=m.n+" – "+(m.t>now?"باقي (يوم : ساعة : دقيقة : ثانية)":"عدّى من (يوم : ساعة : دقيقة : ثانية)");
+  $("#mn").textContent=m.n+" – "+ll(m.t>now?"باقي (يوم : ساعة : دقيقة : ثانية)":"عدّى من (يوم : ساعة : دقيقة : ثانية)");
 }
 $("#madd").onclick=()=>{
   const n=$("#mname").value.trim(),v=$("#mat").value;
@@ -250,8 +263,8 @@ function renderT(){
   const a=[...D.tasks].sort((x,y)=>(x.done-y.done)||(at(x)-at(y)));
   L.innerHTML=a.length?a.map(t=>{
     const late=!t.done&&at(t)<now;
-    const dd=new Date(at(t)).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
-    return '<div class="it'+(t.done?" done":"")+(late?" late":"")+'"><input type="checkbox" data-k="'+t.id+'"'+(t.done?" checked":"")+' aria-label="تم"><div class="m"><b>'+esc(t.n)+'</b><small>'+dd+" – "+t.t+(t.r==="d"?" – كل يوم":t.r==="w"?" – كل أسبوع":"")+(late?" – فات ميعاده":"")+'</small></div><button class="x" data-x="'+t.id+'" aria-label="حذف">✕</button></div>'
+    const dd=new Date(at(t)).toLocaleDateString(LC(),{weekday:"long",day:"numeric",month:"long"});
+    return '<div class="it'+(t.done?" done":"")+(late?" late":"")+'"><input type="checkbox" data-k="'+t.id+'"'+(t.done?" checked":"")+' aria-label="تم"><div class="m"><b>'+esc(t.n)+'</b><small>'+dd+" – "+t.t+ll(t.r==="d"?" – كل يوم":t.r==="w"?" – كل أسبوع":"")+ll(late?" – فات ميعاده":"")+'</small></div><button class="x" data-x="'+t.id+'" aria-label="حذف">✕</button></div>'
   }).join(""):'<div class="empty">مفيش مواعيد. أضف أول موعد من فوق.</div>';
 }
 $("#tadd").onclick=()=>{
@@ -287,7 +300,7 @@ function loop(){
   if(s===lastS)return;lastS=s;
   const c=clk(n);const H=c.h;let h=H;if(!S.h24)h=h%12||12;
   setCards($("#fc"),p(h)+":"+p(c.m)+(S.sec?":"+p(s):""),S.sec?"c6":"c4");
-  $("#dt").textContent=c.d+(S.h24?"":(H>=12?" – مساءً":" – صباحًا"));worldT(n);wTick(c,H,n);
+  $("#dt").textContent=c.d+(S.h24?"":(H>=12?(EN()?" – PM":" – مساءً"):(EN()?" – AM":" – صباحًا")));wTick(c,H,n);infoTick(n);
   if(P.run){
     P.left=Math.max(0,Math.ceil((P.end-Date.now())/1000));
     if(P.left<=0)pDone();else{if(S.tick&&P.mode==="focus")beep(1800,.03,0,.08);renderP()}
@@ -298,23 +311,26 @@ function loop(){
 setInterval(loop,200);
 
 /* الثيمات */
-const TH=[["كلاسيك","#222831","#f4efe3","",""],["أحمر","#c93a55","#ffffff","#ffffff","#231d1c"],["بنفسجي","#17141f","#c264ff","#c264ff","#000000"],["أصفر","#141414","#ffe83a","#ffe83a","#000000"],["أخضر","#121512","#3fc55a","#3fc55a","#000000"],["ذهبي","#141414","#d6c437","#d6c437","#000000"],["وردي","#17101a","#d4235f","#d4235f","#000000"],["سماوي","#11224a","#ffffff","#0d1b3a","#5aa7d8"],["رمادي وردي","#d9737a","#5a2a55","#3a3a4a","#a9b8c9"],["أبيض على أسود","#1a1a1a","#ffffff","#aaaaaa","#000000"]];
+const TH=[["كلاسيك هادئ","#1b222d","#efe8d8","","","Calm classic"],
+["ذهب ملكي","#14110b","#e8c872","#c9a45c","radial-gradient(circle at 50% 0%,#2a2113,#0a0805 70%)","Royal gold"],
+["منتصف الليل","#0f1a33","#cfe0ff","#8fa8d8","linear-gradient(160deg,#060b1a,#0f1f45)","Midnight"],
+["زمرد","#0c1f1a","#7be0b5","#4fb88c","linear-gradient(160deg,#03100c,#0b3a2c)","Emerald"],
+["ياقوت","#230c12","#ff9fb0","#d9627a","linear-gradient(160deg,#12040a,#4a0f22)","Ruby"],
+["جمشت","#1a1030","#d6b8ff","#a98be0","linear-gradient(160deg,#0b0618,#2b1659)","Amethyst"],
+["ذهب وردي","#231a1b","#f2c9bb","#d4a595","linear-gradient(160deg,#120d0e,#3a2a2b)","Rose gold"],
+["بلاتين","#1b1e24","#e9edf3","#aab3c2","linear-gradient(160deg,#0c0e12,#2a2f38)","Platinum"],
+["فجر","#1d1220","#ffd6a5","#f0a375","linear-gradient(160deg,#1a0f2b,#5a2d4f 60%,#c2663d)","Dawn"],
+["أحمر","#c93a55","#ffffff","#ffffff","#231d1c","Crimson"],
+["بنفسجي","#17141f","#c264ff","#c264ff","#000000","Violet"],
+["أصفر","#141414","#ffe83a","#ffe83a","#000000","Yellow"],
+["أخضر","#121512","#3fc55a","#3fc55a","#000000","Green"],
+["سماوي","#11224a","#ffffff","#0d1b3a","#5aa7d8","Sky"],
+["أبيض على أسود","#1a1a1a","#ffffff","#aaaaaa","#000000","White on black"]];
 function renderTG(){
-  $("#tg").innerHTML=TH.map((t,i)=>'<button class="tt'+(S.th===i?" on":"")+'" data-i="'+i+'" style="background:'+(t[4]||"#dde3ec")+';color:'+(t[3]||"#33405a")+'">'+t[0]+'<div class="mc">'+["12","25","00"].map(n=>'<i style="background:'+t[1]+';color:'+t[2]+'">'+n+'</i>').join("")+'</div></button>').join("");
+  $("#tg").innerHTML=TH.map((t,i)=>'<button class="tt'+(S.th===i?" on":"")+'" data-i="'+i+'" style="background:'+(t[4]||"var(--sg)")+';color:'+(t[3]||"var(--mu)")+'">'+(EN()?t[5]:t[0])+'<div class="mc">'+["12","25","00"].map(n=>'<i style="background:'+t[1]+';color:'+t[2]+'">'+n+"</i>").join("")+"</div></button>").join("");
 }
 $("#tg").onclick=e=>{const b=e.target.closest(".tt");if(!b)return;const t=TH[+b.dataset.i];S.th=+b.dataset.i;S.cd=t[1];S.dig=t[2];S.dc=t[3];S.sb=t[4];save();renderTG();applyS()};
 /* إضافات */
-const ZN=[["","توقيت جهازك"],["Africa/Cairo","القاهرة"],["Asia/Riyadh","الرياض"],["Asia/Dubai","دبي"],["Europe/London","لندن"],["America/New_York","نيويورك"],["Asia/Tokyo","طوكيو"],["Europe/Istanbul","إسطنبول"],["Europe/Paris","باريس"],["America/Los_Angeles","لوس أنجلوس"],["Asia/Kolkata","دلهي"],["Australia/Sydney","سيدني"]];
-function clk(n){
-  const o={weekday:"long",day:"numeric",month:"long",year:"numeric"};
-  if(S.tz==="custom"){const d=new Date(n.getTime()+S.off);return{h:d.getHours(),m:d.getMinutes(),d:d.toLocaleDateString("ar-EG",o)}}
-  if(S.tz){try{const f=new Intl.DateTimeFormat("en-GB",{timeZone:S.tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(n),g=k=>+f.find(x=>x.type===k).value;return{h:g("hour"),m:g("minute"),d:n.toLocaleDateString("ar-EG",{...o,timeZone:S.tz})}}catch(e){}}
-  return{h:n.getHours(),m:n.getMinutes(),d:n.toLocaleDateString("ar-EG",o)};
-}
-let WFm=null,wcs="";
-function worldT(n){if(!WFm)WFm=ZN.slice(1,7).map(z=>[z[1],new Intl.DateTimeFormat("en-GB",{timeZone:z[0],hour:"2-digit",minute:"2-digit",hourCycle:"h23"})]);const x=WFm.map(w=>"<div><b>"+w[1].format(n)+"</b><span>"+w[0]+"</span></div>").join("");if(x!==wcs){wcs=x;$("#wc").innerHTML=x}}
-function fillTz(){const s=$("#tz");s.innerHTML=ZN.map(z=>'<option value="'+z[0]+'">'+z[1]+"</option>").join("")+'<option value="custom">وقت مخصص</option>';s.value=S.tz;s.onchange=()=>{S.tz=s.value;save();lastS=-1}}
-$("#cset").onclick=()=>{const v=$("#ctm").value;if(!v){toast("اختار الوقت الأول");return}const[a,b]=v.split(":"),t=new Date();t.setHours(+a,+b,t.getSeconds(),0);S.off=Math.round((t-Date.now())/60000)*60000;S.tz="custom";$("#tz").value="custom";save();lastS=-1};
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d"),K=["#f0b429","#ff5d73","#5ad1a0","#6aa8ff","#c264ff"],ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,r:3+Math.random()*5,c:K[Math.random()*5|0],a:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(q=>{q.y+=q.v;q.a+=.1;q.x+=Math.sin(q.a);x.fillStyle=q.c;x.fillRect(q.x,q.y,q.r,q.r*1.6)});if(++t<220)requestAnimationFrame(f);else c.remove()})()}
 let WL=null;
 function want(){return document.body.classList.contains("imm")||(S.wl&&P.run)}
@@ -333,7 +349,7 @@ const tnow=()=>T.m==="sw"?T.base+(T.run?Date.now()-T.st:0):Math.max(0,T.run?T.en
 function tstr(){const e=tnow(),t=T.m==="sw"?Math.floor(e/1000):Math.ceil(e/1000);return p(Math.floor(t/3600))+":"+p(Math.floor(t%3600/60))+":"+p(t%60)}
 function renderTool(full){
   setCards($("#tc"),tstr(),"c6");
-  $("#tgo").textContent=T.run?"إيقاف مؤقت":"ابدأ";
+  $("#tgo").textContent=ll(T.run?"إيقاف مؤقت":"ابدأ");
   $("#tlap").style.display=T.m==="sw"?"":"none";
   $$("#tm2 button").forEach(b=>b.classList.toggle("on",b.dataset.k===T.m));
   if(full)$("#tpan").innerHTML=T.m==="sw"?(T.laps.length?"<h2>اللفّات</h2>"+T.laps.map((l,i)=>'<div class="it"><b>لفّة '+(T.laps.length-i)+'</b><small style="margin-inline-start:auto">'+l+"</small></div>").join(""):'<div class="empty">اضغط ابدأ لتشغيل ساعة الإيقاف، ولفّة لتسجيل وقت.</div>'):'<h2>مدة المؤقت</h2><div class="row" style="margin-top:0">'+[1,5,10,15,30,45,60].map(m=>'<button class="btn" data-q="'+m+'">'+m+" د</button>").join("")+'</div><div class="form" style="margin-top:10px;justify-content:center"><input type="number" id="tq" min="1" max="999" placeholder="دقائق" style="width:100px"><button class="btn" id="tqs">اضبط</button></div>';
@@ -380,7 +396,7 @@ async function openWidget(auto){
   try{
     if(WS.top&&window.documentPictureInPicture)WW=await documentPictureInPicture.requestWindow({width:z.w,height:z.h});
     else{WW=window.open("","flitikw","popup=yes,width="+z.w+",height="+z.h);if(!WW)throw 0}
-  }catch(e){WW=null;toast(auto?"اتحفظ الوضع الجديد. اضغط زر ▣ فوق عشان الويدجت يتفتح بيه":"المتصفح منع فتح الويدجت. جرّب كروت أو إيدج على الكمبيوتر".replace("كروت","كروم"));return}
+  }catch(e){WW=null;toast(auto?"اتحفظ الوضع الجديد. اضغط زر ▣ فوق عشان الويدجت يتفتح بيه":"المتصفح منع فتح الويدجت. جرّب كروم أو إيدج على الكمبيوتر");return}
   if(WS.top&&!window.documentPictureInPicture)toast("Topmost محتاج كروم أو إيدج، فتحتها كنافذة عادية");
   wBuild();lastS=-1;
 }
@@ -390,8 +406,8 @@ function wBuild(){
   document.querySelectorAll("style").forEach(s=>d.head.appendChild(s.cloneNode(true)));
   const fl=document.querySelector('link[href*="fonts.googleapis"]');if(fl){const l=d.createElement("link");l.rel="stylesheet";l.href=fl.href;d.head.appendChild(l)}
   const st=d.createElement("style");st.textContent=WCSS;d.head.appendChild(st);
-  d.title="فليتك";d.documentElement.lang="ar";d.documentElement.dir="rtl";
-  d.body.className=S.style==="flat"?"flat":"";d.body.innerHTML=WHTML;
+  d.title="فليتك";d.documentElement.lang=S.lang;d.documentElement.dir=EN()?"ltr":"rtl";
+  d.body.className=S.style==="flat"?"flat":"";d.body.innerHTML=WHTML;trTree(d.body);
   const menu=(x,y)=>{const m=g("wm");g("mtc").textContent=WS.top?"✓":"";m.style.display="block";m.style.left=Math.max(4,Math.min(x,WW.innerWidth-180))+"px";m.style.top=Math.max(4,Math.min(y,WW.innerHeight-110))+"px"};
   const rs=(w,h)=>{try{WW.resizeTo(WW.outerWidth-WW.innerWidth+w,WW.outerHeight-WW.innerHeight+h)}catch(e){}};
   const panel=on=>{if(on){g("p24").checked=WS.h24;g("psec").checked=WS.sec;g("pdate").checked=WS.date;g("ppad").checked=WS.pad;g("pbg").value=WS.bg;g("pdig").value=WS.dig;g("pdc").value=WS.dc;g("pop").value=WS.op;g("psc").value=Math.round(WS.sc*100);g("pov").textContent=WS.op+"%";g("psv").textContent=Math.round(WS.sc*100)+"%";g("wp").style.display="block";rs(400,540)}else{g("wp").style.display="none";const z=wsize();rs(z.w,z.h)}};
@@ -420,25 +436,142 @@ function wTick(c,H,n){
   let h=H;if(!WS.h24)h=h%12||12;
   const d=WW.document;
   setCards(d.getElementById("wc"),(WS.pad||WS.h24?p(h):String(h))+":"+p(c.m)+(WS.sec?":"+p(n.getSeconds()):""),"c6");
-  d.getElementById("wd").textContent=c.d;
+  d.getElementById("wd").textContent=c.d+(S.stemp&&WX.t!=null?"  "+wxi(WX.c)+Math.round(WX.t)+"°":"");
 }
 $("#wg").onclick=()=>openWidget(false);$("#wopen").onclick=()=>openWidget(false);
 $("#wtop").checked=WS.top;
 $("#wtop").onchange=e=>{WS.top=e.target.checked;wsave();if(WW){closeW();openWidget(true)}};
+/* لغة، صلاة، طقس، أصوات */
+const EN=()=>S.lang==="en",LC=()=>EN()?"en-US":"ar-EG";
+const DICT=[["فليتك","FliTik"],["فليتك – ساعة فليب وبومودورو ومواعيد","FliTik – Flip clock, Pomodoro & schedule"],
+["الساعة","Clock"],["بومودورو","Pomodoro"],["لحظات","Moments"],["المواعيد","Schedule"],["ساعة إيقاف","Stopwatch"],["الإعدادات","Settings"],
+["تركيز","Focus"],["راحة قصيرة","Short break"],["راحة طويلة","Long break"],["ابدأ","Start"],["إعادة","Reset"],["تخطي","Skip"],["إيقاف مؤقت","Pause"],["إحصائيات التركيز","Focus stats"],["وقت التركيز","Focus time"],["جلسات اليوم","Sessions today"],
+["دقيقة اليوم","Minutes today"],["دقيقة آخر 7 أيام","Minutes last 7 days"],["إجمالي الجلسات","Total sessions"],["أيام متتالية","Day streak"],
+["أضف لحظة مهمة","Add a special moment"],["الاسم: عيد ميلاد، امتحان، رأس السنة","Name: birthday, exam, New Year"],["أضف","Add"],["لو الموعد جاي هيعدّ تنازلي، ولو عدّى هيعدّ من وقتها.","Counts down to a future date, or counts up from a past one."],
+["لسه مفيش لحظات.","No moments yet."],["أضف أول لحظة من تحت","Add your first moment below"],["باقي (يوم : ساعة : دقيقة : ثانية)","Left (days : hours : min : sec)"],["عدّى من (يوم : ساعة : دقيقة : ثانية)","Elapsed (days : hours : min : sec)"],["باقي ","Left "],["عدّى من ","Elapsed "],["يوم","d"],
+["موعد أو مهمة جديدة","New appointment or task"],["مثال: اجتماع، مذاكرة، دكتور","e.g. meeting, study, doctor"],["مرة واحدة","Once"],["كل يوم","Every day"],["كل أسبوع","Every week"],["الجدول","Schedule list"],
+["مفيش مواعيد. أضف أول موعد من فوق.","No appointments. Add one above."],[" – كل يوم"," – every day"],[" – كل أسبوع"," – every week"],[" – فات ميعاده"," – overdue"],
+["مؤقت","Timer"],["لفّة","Lap"],["اللفّات","Laps"],["اضغط ابدأ لتشغيل ساعة الإيقاف، ولفّة لتسجيل وقت.","Press Start to run the stopwatch, Lap to record a time."],["مدة المؤقت","Timer duration"],["دقائق","Minutes"],["اضبط","Set"],
+["الثيمات","Themes"],["ويدجت سطح المكتب","Desktop widget"],
+["نافذة صغيرة بساعة فليب تفضل فوق باقي البرامج. كليك يمين عليها (أو زر ⋯) للـ Topmost والإعدادات. محتاجة كروم أو إيدج على الكمبيوتر، والتطبيق لازم يفضل مفتوح.","A small flip-clock window that stays on top of other apps. Right-click it (or the ⋯ button) for Topmost and settings. Needs Chrome or Edge on desktop, and the app must stay open."],
+["Topmost (فوق كل النوافذ)","Topmost (above all windows)"],["الويدجت","Widget"],["فتح الويدجت","Open widget"],
+["نظام 24 ساعة","24-hour"],["رقمين في كل كارت (زي الشاشة الكبيرة)","Two digits per card (big-screen style)"],["إظهار الثواني","Show seconds"],["رنّة كل ساعة","Hourly chime"],["صوت التكتكة أثناء التركيز","Ticking sound while focusing"],["صوت تنبيه عند الانتهاء","Alert sound when finished"],["صوت الخلفية أثناء التركيز","Background sound while focusing"],
+["بدون","None"],["ضوضاء بيضاء","White noise"],["ضوضاء عميقة","Deep noise"],["مطر","Rain"],["أمواج","Waves"],["صوتك الخاص","Your own sound"],
+["مدة التركيز (دقيقة)","Focus length (min)"],["الراحة القصيرة (دقيقة)","Short break (min)"],["الراحة الطويلة (دقيقة)","Long break (min)"],["لون الأرقام","Digit color"],["الخلفية","Background"],["المظهر","Appearance"],["داكن","Dark"],["فاتح","Light"],
+["شكل الأرقام","Digit style"],["كروت فليب","Flip cards"],["أرقام بدون كروت","Plain digits"],["شفافية الكروت","Card opacity"],["صورة خلفية من جهازك","Background image from your device"],["حذف","Remove"],["مستوى صوت الخلفية","Background sound volume"],
+["بدء الجلسة التالية تلقائيًا","Auto-start next session"],["إبقاء الشاشة شغالة أثناء التركيز","Keep screen on while focusing"],["نسخة احتياطية","Backup"],["تصدير","Export"],["إشعارات المتصفح","Browser notifications"],["تفعيل","Enable"],
+["اللغة","Language"],["إظهار التاريخ","Show date"],["إظهار درجة الحرارة","Show temperature"],["إظهار الصلاة القادمة","Show next prayer"],["تنبيه عند وقت الصلاة","Alert at prayer time"],["طريقة حساب الصلاة","Prayer calculation method"],
+["الهيئة المصرية للمساحة","Egyptian General Authority of Survey"],["أم القرى (مكة)","Umm al-Qura (Makkah)"],["رابطة العالم الإسلامي","Muslim World League"],["أمريكا الشمالية (ISNA)","North America (ISNA)"],["جامعة العلوم الإسلامية بكراتشي","Univ. of Islamic Sciences, Karachi"],
+["صوت خلفية من جهازك (أي مدة)","Background sound from your device (any length)"],["صوت تنبيه من جهازك","Alert sound from your device"],
+["مواقيت الصلاة","Prayer times"],["ابحث عن مدينة","Search for a city"],["بحث","Search"],["موقعي الحالي","My location"],["الفجر","Fajr"],["الشروق","Sunrise"],["الظهر","Dhuhr"],["العصر","Asr"],["المغرب","Maghrib"],["العشاء","Isha"],
+["الصلاة القادمة","Next prayer"],["الموقع","Location"],["القاهرة","Cairo"],["موقعك الحالي","Your location"],["المواقيت من الإنترنت وبتتحدث تلقائيًا كل ما الجهاز يلاقي نت","Times come from the internet and refresh automatically when online"],["آخر تحديث قديم، هيتحدث أول ما النت يرجع","Last update is old; it will refresh when you're back online"],["مفيش نت لأول تحديث للمواقيت","No internet for the first prayer-times update"],["مدينة غير موجودة","City not found"],["مش قادر أحدد موقعك","Couldn't get your location"],["مش قادر أحفظ الملف","Couldn't save the file"],
+["عاجي","Ivory"],["عنبري","Amber"],["أخضر","Green"],["أزرق","Blue"],["افتراضي","Default"],["بنفسجي","Purple"],["برتقالي","Orange"],["أسود","Black"],["القائمة","Menu"],["تم","Done"],
+["ويدجت سطح المكتب","Desktop widget"],["وضع العرض (F)","Display mode (F)"],["وضع العرض","Display mode"],["ملء الشاشة","Fullscreen"],["خروج من وضع العرض","Exit display mode"],
+["إعدادات","Settings"],["إغلاق الويدجت","Close widget"],["إعدادات الويدجت","Widget settings"],["صفر قبل الساعة (09 بدل 9)","Pad hour with 0 (09 instead of 9)"],["لون الخلفية","Background color"],["لون التاريخ","Date color"],["الحجم","Scale"],["إلغاء","Cancel"],["حفظ","Save"],
+["اكتب الاسم وحدد التاريخ والوقت","Enter a name and pick a date and time"],["اكتب العنوان والتاريخ والوقت","Enter a title, date and time"],["الإشعارات شغالة","Notifications are on"],["الإشعارات مش متاحة، هيفضل التنبيه جوه الصفحة","Notifications unavailable; alerts will stay in the page"],["المتصفح مش بيدعم الإشعارات","This browser doesn't support notifications"],["ملء الشاشة مش متاح هنا","Fullscreen isn't available here"],["الملف مش صالح","Invalid file"],
+["المتصفح منع فتح الويدجت. جرّب كروم أو إيدج على الكمبيوتر","The browser blocked the widget. Try Chrome or Edge on desktop"],["اتحفظ الوضع الجديد. اضغط زر ▣ فوق عشان الويدجت يتفتح بيه","Saved. Press the ▣ button to reopen the widget in the new mode"],["Topmost محتاج كروم أو إيدج، فتحتها كنافذة عادية","Topmost needs Chrome or Edge; opened as a normal window"],
+["خلصت جلسة التركيز، خد راحة","Focus session done, take a break"],["الراحة خلصت، يلا نركز","Break over, let's focus"],["انتهى المؤقت","Timer finished"]];
+const D2={};DICT.forEach(x=>D2[x[0]]=x[1]);
+const RX=[[/^لفّة (\d+)$/,"Lap $1"],[/^(\d+) د$/,"$1 min"],[/^باقي (.+)$/,"Left $1"],[/^عدّى من (.+)$/,"Elapsed $1"],[/^موعدك: (.+)$/,"Appointment: $1"],[/^حان موعد: (.+)$/,"Time for: $1"]];
+function ll(s){if(!EN()||!s)return s;if(D2[s]!==undefined)return D2[s];for(const[r,v]of RX)if(r.test(s))return s.replace(r,v);return s}
+const OR=new WeakMap(),AR=/[\u0600-\u06FF]/;
+function trTree(root){
+  const doc=root.ownerDocument||root,w=doc.createTreeWalker(root,4);let n;
+  while(n=w.nextNode()){
+    if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;
+    if(!OR.has(n)){if(!AR.test(n.nodeValue))continue;OR.set(n,n.nodeValue)}
+    const a=OR.get(n),k=a.trim();n.nodeValue=EN()?a.replace(k,ll(k)):a;
+  }
+  const els=root.querySelectorAll?[...root.querySelectorAll("[placeholder],[title],[aria-label]")]:[];
+  els.forEach(el=>["placeholder","title","aria-label"].forEach(at=>{if(!el.hasAttribute(at))return;const k="_o"+at;if(el[k]===undefined){if(!AR.test(el.getAttribute(at)))return;el[k]=el.getAttribute(at)}el.setAttribute(at,EN()?ll(el[k]):el[k])}));
+}
+function applyLang(){
+  const r=document.documentElement;r.lang=S.lang;r.dir=EN()?"ltr":"rtl";
+  trTree(document.body);$("#lg").textContent=EN()?"ع":"EN";$("#slang").value=S.lang;
+  if(WW&&!WW.closed){WW.document.documentElement.dir=r.dir;trTree(WW.document.body)}
+  renderP();renderM();renderT();renderTool(true);renderTG();prRender();wxRender();lastS=-1;
+}
+const MO=new MutationObserver(ms=>ms.forEach(m=>trTree(m.target)));
+["#stats","#ml","#tl","#tpan","#pt"].forEach(s=>MO.observe($(s),{childList:true}));
+function clk(n){return{h:n.getHours(),m:n.getMinutes(),d:n.toLocaleDateString(LC(),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}}
+/* مواقيت الصلاة */
+const PN=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+let PR=null,PF="";try{PR=JSON.parse(localStorage.getItem("fk_pr")||"null")}catch(e){}
+const pdate=(d=new Date())=>p(d.getDate())+"-"+p(d.getMonth()+1)+"-"+d.getFullYear();
+const f12=s=>{if(S.h24)return s;const[a,b]=s.split(":"),h=+a;return(h%12||12)+":"+b+(h>=12?(EN()?" PM":" م"):(EN()?" AM":" ص"))};
+function nextPr(){
+  if(!PR)return null;const n=new Date();
+  for(const x of PN){if(x[0]==="Sunrise")continue;const[a,b]=PR.t[x[0]].split(":"),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+a,+b,0);if(t>n)return{k:x[0],ar:x[1],t}}
+  const[a,b]=PR.t.Fajr.split(":");return{k:"Fajr",ar:"الفجر",t:new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,+a,+b,0)};
+}
+function prRender(){
+  const el=$("#pt");
+  if(!PR){el.innerHTML="";$("#ploc").textContent=ll("مفيش نت لأول تحديث للمواقيت");return}
+  const nx=nextPr();
+  el.innerHTML=PN.map(x=>"<div"+(nx&&nx.k===x[0]?' class="nx"':"")+"><b>"+f12(PR.t[x[0]])+"</b><span>"+(EN()?x[0]:x[1])+"</span></div>").join("");
+  const stale=PR.k.split(",").pop()!==pdate();
+  $("#ploc").textContent=ll("الموقع")+": "+ll(S.loc.name)+" • "+ll(stale?"آخر تحديث قديم، هيتحدث أول ما النت يرجع":"المواقيت من الإنترنت وبتتحدث تلقائيًا كل ما الجهاز يلاقي نت");
+}
+async function fetchPr(){
+  if(!navigator.onLine)return;const ds=pdate(),k=[S.loc.lat,S.loc.lon,S.pm,ds].join();
+  if(PR&&PR.k===k)return;
+  try{const r=await fetch("https://api.aladhan.com/v1/timings/"+ds+"?latitude="+S.loc.lat+"&longitude="+S.loc.lon+"&method="+S.pm),j=await r.json(),t=j.data.timings,o={};
+    PN.forEach(x=>o[x[0]]=String(t[x[0]]).slice(0,5));PR={k,t:o};try{localStorage.setItem("fk_pr",JSON.stringify(PR))}catch(e){}prRender()}catch(e){}
+}
+const prCheck=()=>{if(!PR||PR.k.split(",").pop()!==pdate())fetchPr()};
+/* الطقس */
+let WX={t:null,c:0};try{WX=JSON.parse(localStorage.getItem("fk_wx")||"null")||WX}catch(e){}
+const wxi=c=>c===0?"☀️":c<3?"🌤️":c===3?"☁️":c<50?"🌫️":c<68?"🌧️":c<78?"❄️":c<83?"🌦️":c<87?"🌨️":"⛈️";
+function wxRender(){$("#wx").textContent=WX.t==null?"":wxi(WX.c)+" "+Math.round(WX.t)+"°C"}
+async function fetchWx(){
+  if(!navigator.onLine)return;
+  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+S.loc.lat+"&longitude="+S.loc.lon+"&current=temperature_2m,weather_code&timezone=auto"),j=await r.json();
+    WX={t:j.current.temperature_2m,c:j.current.weather_code};try{localStorage.setItem("fk_wx",JSON.stringify(WX))}catch(e){}wxRender()}catch(e){}
+}
+function infoTick(n){
+  const s=n.getSeconds();
+  $("#dt").style.display=S.sdate?"":"none";
+  $("#wx").style.display=S.stemp&&WX.t!=null?"":"none";
+  const nx=S.snp&&PR?nextPr():null,e=$("#np");e.style.display=nx?"":"none";
+  if(nx){const d=diff(nx.t-n);e.textContent=ll("الصلاة القادمة")+": "+(EN()?nx.k:nx.ar)+" "+f12(p(nx.t.getHours())+":"+p(nx.t.getMinutes()))+" • "+p(d.d*24+d.h)+":"+p(d.m)+":"+p(d.s)}
+  if(PR&&S.padh&&s<2)PN.forEach(x=>{if(x[0]==="Sunrise")return;const[a,b]=PR.t[x[0]].split(":");if(+a===n.getHours()&&+b===n.getMinutes()){const key=pdate(n)+x[0];if(PF!==key){PF=key;notify(EN()?"Time for "+x[0]+" prayer":"حان وقت صلاة "+x[1])}}});
+  if(s===0){prCheck();prRender()}
+}
+function setLoc(a,b,n){S.loc={lat:+(+a).toFixed(4),lon:+(+b).toFixed(4),name:n};save();prRender();fetchPr();fetchWx()}
+$("#cgo").onclick=async()=>{const q=$("#city").value.trim();if(!q)return;
+  try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=1&language="+(EN()?"en":"ar")),j=await r.json();
+    if(!j.results||!j.results.length){toast("مدينة غير موجودة");return}const x=j.results[0];setLoc(x.latitude,x.longitude,x.name)}catch(e){toast("مفيش نت لأول تحديث للمواقيت")}};
+$("#cgeo").onclick=()=>{if(!navigator.geolocation){toast("مش قادر أحدد موقعك");return}navigator.geolocation.getCurrentPosition(g=>setLoc(g.coords.latitude,g.coords.longitude,"موقعك الحالي"),()=>toast("مش قادر أحدد موقعك"),{timeout:10000})};
+addEventListener("online",()=>{fetchPr();fetchWx()});setInterval(fetchWx,1200000);setInterval(prCheck,600000);
+/* أصوات من الجهاز (أي مدة) */
+const idb=(m,k,v)=>new Promise((res,rej)=>{const r=indexedDB.open("fk",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{const st=r.result.transaction("s",m==="get"?"readonly":"readwrite").objectStore("s"),q=m==="get"?st.get(k):m==="set"?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)};r.onerror=()=>rej(r.error)});
+function sndRender(){$("#snm").textContent=[CS.bg&&"♪ "+CS.bg.name,CS.al&&"🔔 "+CS.al.name].filter(Boolean).join("   ")}
+async function loadSnd(){for(const k of["bg","al"]){try{const o=await idb("get",k);if(o)CS[k]={name:o.name,url:URL.createObjectURL(o.blob)}}catch(e){}}sndRender()}
+function pickSnd(id,k){$(id).onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{await idb("set",k,{name:f.name,blob:f})}catch(x){toast("مش قادر أحفظ الملف")}
+  if(CS[k])URL.revokeObjectURL(CS[k].url);CS[k]={name:f.name,url:URL.createObjectURL(f)};sndRender();
+  if(k==="bg"){S.noise="custom";$("#snoise").value="custom";save();if(P.run&&P.mode==="focus")noise("custom")}}}
+function delSnd(id,k){$(id).onclick=async()=>{try{await idb("del",k)}catch(e){}if(CS[k]){URL.revokeObjectURL(CS[k].url);CS[k]=null}
+  if(k==="bg"&&S.noise==="custom"){S.noise="off";save();noise("off");applyS()}if(k==="al")stopAl();sndRender()}}
+pickSnd("#sbgsnd","bg");pickSnd("#salsnd","al");delSnd("#sbgsx","bg");delSnd("#salsx","al");
+$("#toast").onclick=()=>{stopAl();$("#toast").style.display="none"};
 /* الإعدادات */
 function applyS(){
   const r=document.documentElement;
-  S.theme==="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",S.theme);
+  S.theme==="light"?r.setAttribute("data-theme","light"):r.removeAttribute("data-theme");
   r.style.setProperty("--dig",S.dig);r.style.setProperty("--cd",S.op<100?"color-mix(in srgb,"+S.cd+" "+S.op+"%,transparent)":S.cd);document.body.classList.toggle("flat",S.style==="flat");r.style.setProperty("--dc",S.dc||((S.img||(S.bg!=="0"&&!S.sb))?"#dfe6ef":""));
   $$(".stage").forEach(e=>{e.dataset.bg=(S.sb||S.img)?"0":S.bg;e.style.background=S.img?"linear-gradient(#0007,#0007),url("+S.img+") center/cover":(S.sb||"")});
-  $("#s24").checked=S.h24;$("#spair").checked=S.pair;$("#sstyle").value=S.style;$("#sop").value=S.op;$("#svol").value=S.vol;$("#sauto").checked=S.auto;$("#swl").checked=S.wl;$("#ssec").checked=S.sec;$("#schime").checked=S.chime;$("#stick").checked=S.tick;$("#salarm").checked=S.alarm;
-  $("#snoise").value=S.noise;$("#sfocus").value=S.focus;$("#sshort").value=S.short;$("#slong").value=S.long;$("#sdig").value=S.dig;$("#sth").value=S.theme;
+  $("#s24").checked=S.h24;$("#spair").checked=S.pair;$("#sdate").checked=S.sdate;$("#stemp").checked=S.stemp;$("#snp").checked=S.snp;$("#spadh").checked=S.padh;$("#spm").value=S.pm;$("#slang").value=S.lang;$("#sstyle").value=S.style;$("#sop").value=S.op;$("#svol").value=S.vol;$("#sauto").checked=S.auto;$("#swl").checked=S.wl;$("#ssec").checked=S.sec;$("#schime").checked=S.chime;$("#stick").checked=S.tick;$("#salarm").checked=S.alarm;
+  $("#snoise").value=S.noise;$("#sfocus").value=S.focus;$("#sshort").value=S.short;$("#slong").value=S.long;$("#sdig").value=S.dig;$("#sth").value=S.theme==="light"?"light":"dark";
 }
 const bind=(id,k,f)=>$(id).addEventListener("change",e=>{const v=f(e.target);if(v!==null){S[k]=v;save();applyS();lastS=-1;if(!P.run){P.left=dur(P.mode);renderP()}}});
 bind("#s24","h24",e=>e.checked);bind("#ssec","sec",e=>e.checked);bind("#schime","chime",e=>e.checked);bind("#stick","tick",e=>e.checked);bind("#salarm","alarm",e=>e.checked);
 bind("#snoise","noise",e=>{if(P.run&&P.mode==="focus")noise(e.value);return e.value});
 bind("#sfocus","focus",e=>Math.min(180,Math.max(1,+e.value||25)));bind("#sshort","short",e=>Math.min(60,Math.max(1,+e.value||5)));bind("#slong","long",e=>Math.min(90,Math.max(1,+e.value||15)));
 bind("#sdig","dig",e=>e.value);bind("#spair","pair",e=>e.checked);
+bind("#sdate","sdate",e=>e.checked);bind("#stemp","stemp",e=>e.checked);bind("#snp","snp",e=>e.checked);bind("#spadh","padh",e=>e.checked);
+$("#slang").onchange=e=>{S.lang=e.target.value;save();applyLang()};$("#lg").onclick=()=>{S.lang=EN()?"ar":"en";save();applyLang()};
+$("#spm").onchange=e=>{S.pm=+e.target.value;save();fetchPr()};
 bind("#sstyle","style",e=>e.value);bind("#sauto","auto",e=>e.checked);bind("#swl","wl",e=>e.checked);
 $("#sop").oninput=e=>{S.op=+e.target.value;applyS()};bind("#sop","op",e=>+e.value);
 bind("#svol","vol",e=>{setTimeout(()=>{if(P.run&&P.mode==="focus")noise(S.noise)},0);return +e.value});
@@ -454,7 +587,7 @@ $("#tabs").onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$("#tabs button"
 document.addEventListener("click",()=>{if(AC&&AC.state==="suspended")AC.resume()});
 
 const nx=new Date(Date.now()+3600000);$("#td").value=today();$("#tm").value=p(nx.getHours())+":00";
-renderTG();applyS();fillTz();renderTool(true);renderP();renderM();renderT();loop();
+renderTG();applyS();renderTool(true);renderP();renderM();renderT();prRender();wxRender();loadSnd();applyLang();loop();fetchPr();fetchWx();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
